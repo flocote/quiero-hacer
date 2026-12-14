@@ -144,7 +144,15 @@ window.RECETAS=[
 {"t":"Tarea grande sin sustos","p":[["/plan","Primero que proponga, sin tocar nada."],["/advisor opus","Segunda opinión. Gasta más."],["/diff","Revisa lo que ha cambiado."],["/code-review","Que busque errores. Al acabar, /advisor off."]]},
 {"t":"Charla larga que se atasca","p":[["/context","Mira cuánto ocupa."],["/compact","Resume y sigue con hueco libre."],["/recap","Comprueba en una línea por dónde vais."]]},
 {"t":"Probar una idea sin estropear nada","p":[["/branch","Abre una copia de la conversación."],["/diff","Mira lo que ha cambiado la prueba."],["/resume","Vuelve a la original. Ojo: los ficheros cambiados siguen cambiados."]]},
-{"t":"Estirar el cupo","p":[["/usage","Mira cuánto te queda."],["/model","Pasa a un modelo ligero."],["/effort","Ponlo bajo."],["/clear","No arrastres temas viejos."]]}
+{"t":"Estirar el cupo","p":[["/usage","Mira cuánto te queda."],["/model","Pasa a un modelo ligero."],["/effort","Ponlo bajo."],["/clear","No arrastres temas viejos."]]},
+{"t":"Algo ha salido mal","p":[["Esc","Si todavía está trabajando, córtalo."],["/diff","Mira qué ficheros ha tocado."],["/rewind","Vuelve al punto de antes."],["/plan","Antes de reintentar, pide que te proponga cómo."]]},
+{"t":"Retomar el trabajo de ayer","p":[["/resume","Recupera la conversación."],["/recap","Recuerda en una línea por dónde ibais."],["/context","Si está muy llena, lo verás aquí."],["/compact","Hazle hueco antes de seguir."]]},
+{"t":"Empezar un proyecto en una carpeta nueva","p":[["/init","Crea las instrucciones fijas del proyecto."],["/memory","Revisa y corrige lo que ha apuntado."],["/plan","Pide la propuesta antes de tocar nada."]]},
+{"t":"Comparar antes de comprar","p":[["/usage","Mira el cupo: investigar gasta bastante."],["/deep-research","Pide el informe con fuentes."],["/export","Guárdalo como texto."]]},
+{"t":"Salir de casa con una tarea a medias","p":[["/goal","Márcale el final que quieres. Se apaga con /goal clear."],["/remote-control","Síguela desde el móvil."],["/tasks","A la vuelta, mira qué sigue en marcha."]]},
+{"t":"Revisar antes de guardar un cambio","p":[["/diff","Mira lo que ha cambiado."],["/code-review","Busca errores."],["/security-review","Imprescindible si toca contraseñas, webs o servidores."],["/verify","Comprueba que funciona de verdad."]]},
+{"t":"Claude Code hace cosas raras","p":[["/status","Mira versión y modelo."],["/doctor","Revisa la instalación."],["/changelog","Puede que algo haya cambiado al actualizar."],["/bug","Si sigue igual, avisa del fallo."]]},
+{"t":"Que pregunte menos","p":[["/permissions","Elige el modo de permisos."],["/fewer-permission-prompts","Propone permitir lo que solo lee. Revísalo antes."]]}
 ];
 
 // Truco del día: se elige por la fecha
