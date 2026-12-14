@@ -6,6 +6,12 @@
 <title>Quiero hacer</title>
 <link rel="artifact-thumbnail" href="thumb.png">
 <meta name="claude:search" content="Buscador en español de comandos de Claude Code: escribes lo que quieres hacer y muestra el comando. Incluye truco del día, situaciones con un toque, recetas de varios comandos, favoritos que se guardan y un botón para preguntar a Claude. Pensado para móvil y PC.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Quiero hacer">
+<meta property="og:description" content="Buscador en español de comandos de Claude Code">
+<meta property="og:url" content="https://flocote.github.io/quiero-hacer/">
+<meta property="og:image" content="https://flocote.github.io/quiero-hacer/thumb.png">
+<meta name="twitter:card" content="summary_large_image">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 /* Móvil primero: caja fija arriba, resultados en tarjetas apiladas */
@@ -41,6 +47,7 @@ article{background:var(--card);border:1px solid var(--line);border-radius:10px;p
 details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0 14px}
 summary{cursor:pointer;padding:12px 0;font-weight:600}
 details ol{margin:0 0 12px;padding-left:22px;display:flex;flex-direction:column;gap:10px}
+#share{margin-top:10px;background:var(--card);color:var(--teal);border:1px solid var(--line);border-radius:10px;padding:11px;font-weight:600}
 #ask{display:none;background:var(--teal);color:var(--on);border:0;border-radius:10px;padding:13px;font-weight:600}
 #ask:disabled{opacity:.6;cursor:wait}
 #answer{display:none;background:var(--tint);border-radius:10px;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -59,6 +66,7 @@ details ol{margin:0 0 12px;padding-left:22px;display:flex;flex-direction:column;
 <button id="ask" type="button">Pregúntale a Claude</button>
 <div id="answer" aria-live="polite"></div>
 <div id="out" class="stack"></div>
+<button id="share" type="button" hidden>Compartir esta página</button>
 </main>
 <script src="comandos.js"></script>
 <script>
@@ -245,6 +253,17 @@ async function ask(){
 $('q').oninput=render;
 $('ask').onclick=ask;
 render();
+// «Compartir» solo en la web pública; dentro de claude.ai ya está el botón de la propia página
+if(location.hostname.endsWith('.github.io')){
+  const b=$('share'),url='https://flocote.github.io/quiero-hacer/';b.hidden=false;
+  const say=x=>{b.textContent=x;setTimeout(()=>b.textContent='Compartir esta página',2500)};
+  b.onclick=async()=>{
+    try{
+      if(navigator.share)await navigator.share({title:'Quiero hacer',url});
+      else{await navigator.clipboard.writeText(url);say('Enlace copiado')}
+    }catch(e){if(e.name!=='AbortError')say(url)}
+  };
+}
 // «Pregúntale a Claude» y los favoritos solo aparecen si la vista lo permite
 if(window.claude&&window.claude.use)window.claude.use('sample').then(s=>{sample=s;if(s&&$('q').value.trim())$('ask').style.display='block'});
 startFavs();
