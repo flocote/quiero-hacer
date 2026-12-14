@@ -48,6 +48,9 @@ details{background:var(--card);border:1px solid var(--line);border-radius:10px;p
 summary{cursor:pointer;padding:12px 0;font-weight:600}
 details ol{margin:0 0 12px;padding-left:22px;display:flex;flex-direction:column;gap:10px}
 #share{margin-top:10px;background:var(--card);color:var(--teal);border:1px solid var(--line);border-radius:10px;padding:11px;font-weight:600}
+#nav{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px}
+#nav:empty{display:none}
+#nav button{flex:none;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:.92rem;white-space:nowrap}
 #ask{display:none;background:var(--teal);color:var(--on);border:0;border-radius:10px;padding:13px;font-weight:600}
 #ask:disabled{opacity:.6;cursor:wait}
 #answer{display:none;background:var(--tint);border-radius:10px;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -59,6 +62,7 @@ details ol{margin:0 0 12px;padding-left:22px;display:flex;flex-direction:column;
 <header><div class="wrap">
 <label for="q">Quiero…</label>
 <input id="q" type="search" autocomplete="off" placeholder="empezar de cero, deshacer, va lento…" enterkeyhint="search">
+<nav id="nav" aria-label="Ir a un bloque"></nav>
 </div></header>
 <main class="wrap">
 <p id="note" role="status"></p>
@@ -138,6 +142,17 @@ function card(d){
   if(d.apagar)a.append(line('Apagar:',d.apagar));
   return a;
 }
+/* Botones para saltar a cada bloque (solo con el buscador vacío) */
+const CORTO={'¿Qué te pasa?':'¿Qué te pasa?','Los imprescindibles':'Imprescindibles','Trabajar en tu proyecto':'Proyecto','Arreglar y configurar':'Arreglar','Funciones que se encienden y se apagan':'Funciones','Trabajar en segundo plano o con ayudantes':'Segundo plano','Programar y revisar':'Programar','Otros ajustes y varios':'Otros','Atajos y símbolos (terminal)':'Atajos','Tus favoritos':'★ Favoritos'};
+function fillNav(){
+  const nav=$('nav');nav.textContent='';
+  if($('q').value.trim())return;
+  const go=(label,fn)=>{const b=el('button',null,label);b.type='button';b.onclick=fn;nav.append(b)};
+  go('↑ Arriba',()=>scrollTo({top:0,behavior:'smooth'}));
+  document.querySelectorAll('#out h2').forEach(h=>go(CORTO[h.textContent]||h.textContent,()=>{
+    scrollTo({top:h.getBoundingClientRect().top+scrollY-document.querySelector('header').offsetHeight-8,behavior:'smooth'});
+  }));
+}
 function fillFavs(){
   const box=$('favs'); if(!box)return;
   box.textContent='';
@@ -146,6 +161,7 @@ function fillFavs(){
   const list=data.filter(d=>favs.has(d.c.trim()));
   if(!list.length)box.append(el('p','empty','Toca ☆ en un comando para tenerlo aquí.'));
   list.forEach(d=>box.append(card(d)));
+  fillNav();
 }
 async function startFavs(){
   if(!window.claude||!window.claude.use)return;
@@ -231,6 +247,7 @@ function render(){
     let g='';
     for(const d of data){if(d.g!==g){g=d.g;out.append(el('h2',null,g))}out.append(card(d))}
   }
+  fillNav();
 }
 
 async function ask(){
